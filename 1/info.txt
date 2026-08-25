@@ -1,0 +1,28 @@
+Klass: Bok
+Egenskaper:
+- titel - string
+- författare - string
+- ISBN - number
+- lånad - number | null
+
+
+Klass: Låntagare
+Egenskaper:
+- namn - string
+- lånekortsnummer - number
+
+
+Klass: Bibliotek
+Egenskaper:
+- böcker - [ Bok ]
+- låntagare - [ Låntagare ]
+Kan:
+- låna - (lånekortsnummer, ISBN) -> bool
+- ärLånad - (ISBN) -> bool
+
+
+Bok har info för boken och "lånad" egenskapen visar vilken lånekortsnummer som har lånat ut boken, eller null om den är olånad.
+
+Låntagare har info för Låntagaren.
+
+Bibliotek förvarar alla böcker och låntagare och har functioner för att låna böcker och se vilka som är lånade.
